@@ -1,0 +1,210 @@
+[
+  {
+    "id": "press-hombro",
+    "nombre": "Press de hombro con mancuernas",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "hombro"
+  },
+  {
+    "id": "elevacion-lateral",
+    "nombre": "Elevación lateral con mancuernas",
+    "series": 3,
+    "repeticiones": 12,
+    "peso": "4kg",
+    "area": "hombro"
+  },
+  {
+    "id": "elevacion-frontal",
+    "nombre": "Elevación frontal con mancuernas",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "hombro"
+  },
+  {
+    "id": "encogimientos-hombros",
+    "nombre": "Encogimientos de hombros (shrugs)",
+    "series": 3,
+    "repeticiones": 15,
+    "peso": "4kg",
+    "area": "hombro"
+  },
+  {
+    "id": "remo-alto",
+    "nombre": "Remo alto con mancuernas",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "hombro"
+  },
+  {
+    "id": "curl-biceps",
+    "nombre": "Curl de bíceps con mancuerna",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "brazo"
+  },
+  {
+    "id": "martillo-biceps",
+    "nombre": "Curl martillo con mancuernas",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "brazo"
+  },
+  {
+    "id": "extension-triceps",
+    "nombre": "Extensión de tríceps tras nuca (a dos manos)",
+    "series": 3,
+    "repeticiones": 12,
+    "peso": "4kg",
+    "area": "brazo"
+  },
+  {
+    "id": "patada-triceps",
+    "nombre": "Patada de tríceps (kickback)",
+    "series": 3,
+    "repeticiones": 12,
+    "peso": "4kg",
+    "area": "brazo"
+  },
+  {
+    "id": "curl-zottman",
+    "nombre": "Curl Zottman",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "brazo"
+  },
+  {
+    "id": "press-pecho",
+    "nombre": "Press de pecho con mancuernas (plano)",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "pecho"
+  },
+  {
+    "id": "aperturas-pecho",
+    "nombre": "Aperturas de pecho con mancuernas",
+    "series": 3,
+    "repeticiones": 12,
+    "peso": "4kg",
+    "area": "pecho"
+  },
+  {
+    "id": "pullover",
+    "nombre": "Pullover con mancuerna",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "pecho"
+  },
+  {
+    "id": "press-inclinado",
+    "nombre": "Press inclinado con mancuernas",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "pecho"
+  },
+  {
+    "id": "cruces-pecho",
+    "nombre": "Cruces de pecho acostado (fly cruzado)",
+    "series": 3,
+    "repeticiones": 12,
+    "peso": "4kg",
+    "area": "pecho"
+  },
+  {
+    "id": "remo-bilateral",
+    "nombre": "Remo bilateral con mancuernas",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "espalda"
+  },
+  {
+    "id": "peso-muerto",
+    "nombre": "Peso muerto con mancuernas (piernas semirrígidas)",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "espalda"
+  },
+  {
+    "id": "encogimientos-espalda",
+    "nombre": "Encogimientos de espalda (shrugs traseros)",
+    "series": 3,
+    "repeticiones": 15,
+    "peso": "4kg",
+    "area": "espalda"
+  },
+  {
+    "id": "remo-unilateral",
+    "nombre": "Remo unilateral con mancuerna",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "espalda"
+  },
+  {
+    "id": "pullover-espalda",
+    "nombre": "Pullover para espalda (en banco)",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "espalda"
+  },
+  {
+    "id": "sentadilla-copa",
+    "nombre": "Sentadilla copa (goblet squat)",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "pierna"
+  },
+  {
+    "id": "zancadas",
+    "nombre": "Zancadas con mancuernas",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "pierna"
+  },
+  {
+    "id": "peso-muerto-rumano",
+    "nombre": "Peso muerto rumano con mancuernas",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "pierna"
+  },
+  {
+    "id": "elevacion-talones",
+    "nombre": "Elevación de talones (gemelos) con mancuernas",
+    "series": 3,
+    "repeticiones": 15,
+    "peso": "4kg",
+    "area": "pierna"
+  },
+  {
+    "id": "puente-gluteo",
+    "nombre": "Puente de glúteos con mancuerna",
+    "series": 3,
+    "repeticiones": 12,
+    "peso": "4kg",
+    "area": "pierna"
+  },
+  {
+    "id": "curl-inverso",
+    "nombre": "Curl inverso (ante brazos)",
+    "series": 3,
+    "repeticiones": 10,
+    "peso": "4kg",
+    "area": "brazo"
+  }
+]
