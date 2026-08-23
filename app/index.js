@@ -1,33 +1,62 @@
-import { View, Text, StyleSheet } from 'react-native'; 
-import { obtenerRutinaDelDia, esDiaDescanso } from '../src/services/rutinaService';
-import { obtenerDiaDeLaSemana, generarClaveDeFecha, cambioElDia } from '../src/services/fechaService';
-
-const rutinaPrueba = obtenerRutinaDelDia('lunes'); 
+import { useEffect, useState} from 'react'; 
+import { View, Text, StyleSheet, Button, ScrollView } from 'react-native'; 
+import { generarClaveDeFecha } from '../src/services/fechaService';
+import {
+    cargarProgreso, 
+    marcarEjercicioComoHecho, 
+    desmarcarEjercicio, 
+    limpiarDia,
+} from '../src/services/progresoService'
 
 export default function HomeScreen(){
+
+    const fecha = generarClaveDeFecha(); 
+    const [progreso, setProgreso] = useState(null); 
+
+    useEffect(() => {
+        async function refrescar(){
+            setProgreso(await cargarProgreso(fecha)); 
+        }
+        refrescar(); 
+    }, []); 
+
     return (
-        <View style={styles.contenedor}>
-            <Text style={styles.titulo}>
-                Hoy toca, <Text style={styles.resaltado}>BRAZO</Text>
+        <ScrollView style={styles.contenedor} contentContainerStyle={styles.contenido}>
+            <Text style={styles.titulo}>Prueba de progreso</Text>
+            <Text style={styles.prueba}>Fecha: {fecha}</Text>
+            <Text style={styles.prueba}>
+                Completados: {progreso? progreso.ejerciciosCompletados.join(', ') || '(ninguno)' : '---'}
+            </Text>
+            <Text style={styles.prueba}>
+                Dia completado: {progreso ? String(progreso.diaCompletado) : '...'}
             </Text>
 
-            <Text style={styles.prueba}>
-                Ejercicios del lunes: {rutinaPrueba.ejercicios.length}
-            </Text>
-            <Text style={styles.prueba}>
-                ¿Sábado es descanso? { esDiaDescanso('sabado') ? 'Si' : 'No' }
-            </Text>
-
-            <Text style={styles.prueba}>
-              Hoy es: {obtenerDiaDeLaSemana()}  
-            </Text>
-            <Text style={styles.prueba}>
-                Clave: {generarClaveDeFecha()}
-            </Text>
-            <Text>
-                ¿Cambio el dia? { cambioElDia('2026-08-04') ? 'Si' : 'No' }
-            </Text>
-        </View>
+            <View style={styles.boton}>
+                <Button 
+                    title='Marcar curl-biceps'
+                    onPress={async () => {
+                        setProgreso(await marcarEjercicioComoHecho(fecha, 'curl-biceps', 6)); 
+                    }}
+                />
+            </View>
+            <View style={styles.boton}>
+                <Button 
+                    title="Desmarcar curl-biceps"
+                    onPress={async () => {
+                        setProgreso(await desmarcarEjercicio(fecha, 'curl-biceps')); 
+                    }}
+                />
+            </View>
+            <View style={styles.boton}>
+                <Button 
+                    title="Limpiar dia"
+                    onPress={async () => {
+                        await limpiarDia(fecha); 
+                        setProgreso(await cargarProgreso(fecha)); 
+                    }}
+                />
+            </View>
+        </ScrollView>
     ); 
 }
 
@@ -35,12 +64,15 @@ const styles = StyleSheet.create({
     contenedor: {
         flex: 1, 
         backgroundColor: '#141414', 
-        justifyContent: 'center', 
-        padding: 24, 
+    },
+    contenido: {
+        padding: 24,
+        paddingTop: 60, 
     },
     titulo: {
         color: '#fff', 
         fontSize: 26, 
+        marginBottom: 16
     }, 
     resaltado: {
         color: '#ffc400', 
@@ -49,5 +81,8 @@ const styles = StyleSheet.create({
     prueba: {
         color: '#888', 
         marginTop: 8, 
+    }, 
+    boton: {
+        marginTop: 12
     }
-})
+}); 
