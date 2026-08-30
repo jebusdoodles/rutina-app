@@ -1,5 +1,5 @@
 import { generarClaveDeFecha, obtenerDiaDeLaSemana } from "../services/fechaService";
-import { obtenerRutinaDelDia, esDiaActivo, esDiaDescanso } from '../services/rutinaService';
+import { obtenerRutinaDelDia, esDiaActivo } from '../services/rutinaService';
 import { cargarProgreso } from "../services/progresoService";
 
 export async function obtenerListaDeHoy(diaForzado = null){
@@ -8,7 +8,7 @@ export async function obtenerListaDeHoy(diaForzado = null){
 
     //Si es descanso devolvemos la bandera para que el Home muestre un UI
     if(!esDiaActivo(dia)){
-        return { fecha, dia, esDiaDescanso: true, titulo: null, ejercicios: [] }; 
+        return { fecha, dia, esDescanso: true, titulo: null, ejercicios: [] }; 
     }
 
     const rutina = obtenerRutinaDelDia(dia); 
