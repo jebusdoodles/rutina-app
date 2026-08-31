@@ -29,7 +29,7 @@ export default function HomeScreen(){
         const subscription = AppState.addEventListener('change', (estado) => {
             if(estado !== 'active') return; 
             const actual = listaRef.current; 
-            if(!actual || cambioElDia(actualFecha)){
+            if(!actual || cambioElDia(actual.fecha)){
                 refrescar(); 
             }
         }); 
