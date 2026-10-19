@@ -4,6 +4,8 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { obtenerListaDeHoy } from '../src/usecases/obtenerListaDeHoy'; 
 import { cambioElDia } from "../src/services/fechaService";
 
+import ResumenSemana from '../src/components/ResumenSemana';
+
 import {
     marcarEjercicioComoHecho, 
     desmarcarEjercicio, 
@@ -14,6 +16,8 @@ export default function HomeScreen(){
     const [lista, setLista] = useState(null); 
     const listaRef = useRef(null); 
     const insets = useSafeAreaInsets(); 
+
+    const [versionSemana, setVersionSemana] = useState(0);
 
     useEffect(() => {
         listaRef.current = lista; 
@@ -30,7 +34,8 @@ export default function HomeScreen(){
             if(estado !== 'active') return; 
             const actual = listaRef.current; 
             if(!actual || cambioElDia(actual.fecha)){
-                refrescar(); 
+                refrescar();
+                setVersionSemana((v) => v + 1); 
             }
         }); 
 
@@ -55,6 +60,8 @@ export default function HomeScreen(){
                 diaCompletado: progreso.diaCompletado, 
             }; 
         }); 
+
+        setVersionSemana((v) => v + 1);
     }
 
     if(!lista){
@@ -78,6 +85,7 @@ export default function HomeScreen(){
     
     return(
         <View style={[styles.contenedor, {paddingTop: insets.top + 24}]}>
+            <ResumenSemana version={versionSemana} />
             <Text style={styles.titulo}>
                 Hoy toca, {' '}
                         <Text style={styles.tituloResaltado}>{lista.titulo.toUpperCase()}</Text>
